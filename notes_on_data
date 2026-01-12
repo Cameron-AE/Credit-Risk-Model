@@ -1,0 +1,96 @@
+average credit rate: Rate    11.039825
+average income: 66427.149174
+average age: 27.710384
+
+class varation for Home:
+RENT        14547
+MORTGAGE    11798
+OWN          2192
+OTHER          94
+Total: 28631
+
+class variation for default: 
+0          23529
+1           5102
+Total: 28631
+
+class variation for Intent: 
+EDUCATION            5702
+MEDICAL              5292
+VENTURE              4999
+PERSONAL             4875
+DEBTCONSOLIDATION    4565
+HOMEIMPROVEMENT      3198
+Total: 28631
+
+max income: 6000000
+
+ Descriptive Statistics
+                 Age        Income   Home    Emp_length     Intent        Amount          Rate        Status  Percent_income       Default   Cred_length
+count   28631.000000  2.863100e+04  28631  28631.000000      28631  28631.000000  28631.000000  28631.000000    28631.000000  28631.000000  28631.000000
+unique           NaN           NaN      4           NaN          6           NaN           NaN           NaN             NaN           NaN           NaN
+top              NaN           NaN   RENT           NaN  EDUCATION           NaN           NaN           NaN             NaN           NaN           NaN
+freq             NaN           NaN  14547           NaN       5702           NaN           NaN           NaN             NaN           NaN           NaN
+mean       27.710384  6.642715e+04    NaN      4.779051        NaN   9655.563899     11.039825      0.216618        0.169493      0.178198      5.792882
+std         6.164937  5.154824e+04    NaN      4.030006        NaN   6327.786965      3.229398      0.411948        0.106361      0.382686      4.035607
+min        20.000000  4.000000e+03    NaN      0.000000        NaN    500.000000      5.420000      0.000000        0.000000      0.000000      2.000000
+25%        23.000000  3.945600e+04    NaN      2.000000        NaN   5000.000000      7.900000      0.000000        0.090000      0.000000      3.000000
+50%        26.000000  5.590000e+04    NaN      4.000000        NaN   8000.000000     10.990000      0.000000        0.150000      0.000000      4.000000
+75%        30.000000  8.000000e+04    NaN      7.000000        NaN  12500.000000     13.480000      0.000000        0.230000      0.000000      8.000000
+max        84.000000  2.039784e+06    NaN     38.000000        NaN  35000.000000     23.220000      1.000000        0.830000      1.000000     30.000000
+
+
+--testing different hyperparameters for Gradient Boosting Classifier--
+
+
+0.5 learning rate 500 estimators Threshold = 0.35
+              precision    recall  f1-score   support
+
+           0       0.95      0.84      0.89      4761
+           1       0.50      0.79      0.61       966
+
+    accuracy                           0.83      5727
+   macro avg       0.73      0.82      0.75      5727
+weighted avg       0.88      0.83      0.85      5727
+PR-AUC PR-AUC:0.5129901942518937
+
+
+n_estimators=800, learning_rate=0.035,
+Threshold = 0.35
+              precision    recall  f1-score   support
+
+           0       0.98      0.81      0.89      4761
+           1       0.49      0.92      0.64       966
+
+    accuracy                           0.83      5727
+   macro avg       0.74      0.87      0.76      5727
+weighted avg       0.90      0.83      0.85      5727
+
+PR-AUC:0.520816193986374
+
+n_estimators=750, learning_rate=0.035
+Threshold = 0.35
+              precision    recall  f1-score   support
+
+           0       0.98      0.81      0.89      4761
+           1       0.49      0.93      0.65       966
+
+    accuracy                           0.83      5727
+   macro avg       0.74      0.87      0.77      5727
+weighted avg       0.90      0.83      0.85      5727
+
+PR-AUC:0.5201507390962029
+
+
+n_estimators=800, learning_rate=0.03 #best so far
+Threshold = 0.3
+              precision    recall  f1-score   support
+
+           0       0.99      0.80      0.89      4761
+           1       0.50      0.95      0.65       966
+
+    accuracy                           0.83      5727
+   macro avg       0.74      0.88      0.77      5727
+weighted avg       0.90      0.83      0.85      5727
+
+PR-AUC:0.523607333166813
